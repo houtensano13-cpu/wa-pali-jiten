@@ -4,14 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>和巴辞典・文章メーカー</title>
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="和巴辞典">
-<meta name="theme-color" content="#05403f">
 <style>
 /* ---------------------------------------------------------
    和巴辞典 — palette drawn from dried palm-leaf manuscripts:
@@ -851,6 +843,38 @@ body {
 
 .version-stamp { font-family: "Hiragino Sans", "Yu Gothic", sans-serif; font-size: 0.7rem; color: #8a7c60; margin: -1rem 0 1.5rem; text-align: right; }
 
+/* 祈り・願いの例 */
+.wish-examples {
+  margin: 0 0 1.2rem;
+}
+.wish-examples summary {
+  cursor: pointer;
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 0.86rem;
+  color: var(--bronze-deep);
+  padding-bottom: 0.3rem;
+}
+.wish-examples .suggestion-list {
+  justify-content: flex-start;
+  margin-top: 0.7rem;
+}
+.wish-examples .suggestion-list button {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  text-align: left;
+}
+/* 複数の文を入力したときの、文ごとの結果 */
+.result-sub + .result-sub {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--rule);
+}
+.result-source {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin: 0 0 0.6rem;
+}
+
 
 .tool-nav { display: flex; gap: 0.6rem; }
 .tool-nav-btn { font-family: "Hiragino Sans", "Yu Gothic", sans-serif; font-size: 0.85rem; background: none;
@@ -937,15 +961,36 @@ body {
       「お釈迦様の時代の言葉で今日のことを言い表してみる」ための
       手がかりとしてお使いください。<a href="#about-more-sentence">詳しくはページ末尾</a>。
     </p>
+    <p>
+      このほか、「貴方が幸せでありますように」のように、誰かの幸せや苦しみの
+      除去を願う「〜ますように」の文は、パーリ語の命令法（hotu など）で
+      祈りの言葉にします。下の「祈り・願いの例」から試せます。
+    </p>
   </section>
 
   <!-- ===================== 自動モード ===================== -->
   <section class="auto-mode">
     <textarea id="auto-input" class="auto-input" rows="3"
-      placeholder="例）私は寺で経を読みます　／　猫が家にいます　／　彼は親切です"></textarea>
+      placeholder="例）私は寺で経を読みます　／　猫が家にいます　／　彼は親切です　／　貴方が幸せでありますように"></textarea>
     <button type="button" id="auto-translate-btn" class="build-btn">パーリ語に変換する</button>
+    <details class="wish-examples" open>
+      <summary>祈り・願いの例（押すと入力されます）</summary>
+      <ul class="suggestion-list">
+        <li><button type="button" data-wish="貴方が幸せでありますように">貴方が幸せでありますように</button></li>
+        <li><button type="button" data-wish="私が幸せでありますように">私が幸せでありますように</button></li>
+        <li><button type="button" data-wish="すべての生きとし生けるものが幸せでありますように">すべての生きとし生けるものが幸せでありますように</button></li>
+        <li><button type="button" data-wish="すべての生きとし生けるものが怨みなく、害意なく、悩みなく、幸せでありますように">すべての生きとし生けるものが怨みなく、害意なく、悩みなく、幸せでありますように</button></li>
+        <li><button type="button" data-wish="すべての生きとし生けるものがすべての苦しみから解放されますように">すべての生きとし生けるものがすべての苦しみから解放されますように</button></li>
+        <li><button type="button" data-wish="貴方に平安がありますように">貴方に平安がありますように</button></li>
+        <li><button type="button" data-wish="貴方に災いがありませんように">貴方に災いがありませんように</button></li>
+        <li><button type="button" data-wish="貴方の苦しみがなくなりますように">貴方の苦しみがなくなりますように</button></li>
+        <li><button type="button" data-wish="貴方の病気がなくなりますように">貴方の病気がなくなりますように</button></li>
+        <li><button type="button" data-wish="貴方が健康で長生きしますように">貴方が健康で長生きしますように</button></li>
+        <li><button type="button" data-wish="母が安らかでありますように">母が安らかでありますように</button></li>
+      </ul>
+    </details>
     <div class="result-box" id="result-auto" hidden></div>
-    <p class="version-stamp">版：2026-10-27-2（表示が古いときは、ページを再読み込みしてください）</p>
+    <p class="version-stamp">版：2026-12-01-1（表示が古いときは、ページを再読み込みしてください）</p>
   </section>
 
   <!-- ===================== 手動モード (詳しく指定する) ===================== -->
@@ -1056,6 +1101,14 @@ body {
       未来形・簡易アオリスト（過去）・命令形をあてはめています。実際の文献には
       これとは異なる不規則な形も数多くありますので、参考程度にご覧ください。
       サンディ（連声・語と語の音の融合）も行っていません。
+    </p>
+    <p>
+      「〜ますように」の祈り・願いの文は、動詞の命令法で表します（人称は願いを受ける人に合わせます。
+      「あなたが」なら hohi、「彼らが」「すべての衆生が」なら hontu、「私が」なら homi）。
+      「幸せ」「安らか」「健康」「怨みなく」などの状態や、「平安」「無事」「苦しみ」「災い」「病気」などの名詞は、
+      確認済みの小さな語彙表から語形を作り、それ以外の語は辞典から機械的に作ります。
+      「sabbe sattā sukhī hontu」のように経典や読誦でなじみのある形になるよう配慮していますが、
+      祈りの言葉として唱える前に、パーリ語に詳しい方や原典でもご確認ください。
     </p>
     <p>
       1つの日本語に複数のパーリ語候補がある場合は、文献での用例が多い語を
@@ -1588,6 +1641,16 @@ const JP_INDEX = {"ＣＤプレーヤー":[0],"ＣＤプレイヤー":[0],"シ�
     "きみ": { person: "second", number: "sg" },
     "あなたたち": { person: "second", number: "pl" },
     "あなたがた": { person: "second", number: "pl" },
+    "あなた達": { person: "second", number: "pl" },
+    "貴方": { person: "second", number: "sg" },
+    "貴女": { person: "second", number: "sg", gender: "f" },
+    "貴方たち": { person: "second", number: "pl" },
+    "貴方達": { person: "second", number: "pl" },
+    "貴方がた": { person: "second", number: "pl" },
+    "私達": { person: "first", number: "pl" },
+    "僕達": { person: "first", number: "pl" },
+    "彼等": { person: "third_m", number: "pl" },
+    "彼女達": { person: "third_f", number: "pl" },
     "彼": { person: "third_m", number: "sg" },
     "彼女": { person: "third_f", number: "sg" },
     "彼ら": { person: "third_m", number: "pl" },
@@ -1958,13 +2021,14 @@ const JP_INDEX = {"ＣＤプレーヤー":[0],"ＣＤプレイヤー":[0],"シ�
     "もう": true, "まだ": true, "すぐ": true, "すぐに": true,
     "いつも": true, "時々": true, "たまに": true, "よく": true,
     "少し": true, "ちょっと": true, "たくさん": true, "とても": true, "非常に": true,
-    "本当に": true, "きっと": true, "たぶん": true, "必ず": true, "もうすぐ": true
+    "本当に": true, "きっと": true, "たぶん": true, "必ず": true, "もうすぐ": true,
+    "毎日": true, "毎朝": true, "毎晩": true, "毎週": true, "毎月": true, "毎年": true, "ゆっくり": true, "しっかり": true, "早く": true
   };
 
   // よく使う時を表す語 -> 標準的なパーリ語の不変化詞
   var TIME_WORDS = {
     "今": "idāni", "今日": "ajja", "明日": "sve", "昨日": "hiyyo",
-    "今晩": "ajja rattiṃ", "今夜": "ajja rattiṃ"
+    "今晩": "ajja rattiṃ", "今夜": "ajja rattiṃ", "毎日": "divase divase"
   };
 
   function tokenize(text) {
@@ -1977,6 +2041,15 @@ const JP_INDEX = {"ＣＤプレーヤー":[0],"ＣＤプレイヤー":[0],"シ�
     var MAX_WORD_LEN = 12;
 
     while (pos < n) {
+      // 丁寧の接頭辞 (お・ご・御): 付いた形が辞典に無ければ読み飛ばす (お経 -> 経)
+      var c0 = text.charAt(pos);
+      if ((c0 === "お" || c0 === "ご" || c0 === "御") && pos + 1 < n) {
+        var fullHit = false;
+        for (var fl = Math.min(MAX_WORD_LEN, n - pos); fl >= 2; fl--) {
+          if (existsInDict(text.substr(pos, fl))) { fullHit = true; break; }
+        }
+        if (!fullHit) { pos += 1; continue; }
+      }
       // 指示連体詞をスキップ
       var skipped = false;
       for (var ds = 0; ds < DEMONSTRATIVE_SKIP.length; ds++) {
@@ -2136,6 +2209,9 @@ const JP_INDEX = {"ＣＤプレーヤー":[0],"ＣＤプレイヤー":[0],"シ�
     [["考える"], "cinteti", "v", ""],
     [["見せる"], "dasseti", "v", ""],
     [["笑う"], "hasati", "v", "laughs"],
+    [["得る"], "labhati", "v", "obtains"],
+    [["出会う", "出逢う"], "samāgacchati", "v", "encounters"],
+    [["怒る"], "kujjhati", "v", "angry"],
     [["泣く"], "rodati", "v", ""],
     [["住む"], "vasati", "v", ""],
     [["待つ"], "āgameti", "v", "waits"],
@@ -2736,6 +2812,674 @@ const JP_INDEX = {"ＣＤプレーヤー":[0],"ＣＤプレイヤー":[0],"シ�
 
 </script>
 <script>
+/* wish.js
+ * ------------------------------------------------------------
+ * 祈り・願いの文 (「貴方が幸せでありますように」
+ * 「すべての生きとし生けるものが苦しみから解放されますように」など) を
+ * パーリ語の命令法 (hotu / hontu / hohi …) で組み立てる。
+ *
+ * パーリ語では、他者の幸せを願う言葉は、ふつう動詞の命令法で表される。
+ *   sabbe sattā sukhī hontu   (一切の衆生が幸せでありますように)
+ *   sotthi te hotu            (あなたに安泰がありますように)
+ *   mā te bhavatvantarāyo     (あなたに障りがありませんように)
+ * このモジュールは、よく使う願いの型を日本語から読み取り、
+ * 辞典データではなく、確認済みの小さな語彙表 (下の ADJ / NOUN_DEFS) を
+ * 優先して使うことで、誤った語形を出しにくくしている。
+ *
+ * 対応する型:
+ *   ①状態   〜が○○でありますように / ○○であれ / ○○になりますように
+ *   ②解放   〜が○○から解放されますように
+ *   ③消滅   〜の○○がなくなりますように / 鎮まりますように
+ *   ④存在   〜に○○がありますように / ○○がありませんように
+ *   ⑤上記以外の動詞の願いは、既存の文章変換に命令法で渡す
+ * ------------------------------------------------------------
+ */
+(function (root) {
+  "use strict";
+
+  var G = root.PaliGrammar;
+  var DU = root.DictUtils;
+  var PP = root.PaliParser;
+  var SA = root.SentenceAssembly;
+
+  var CONF = { "✔": 3, "◑": 2, "✘": 1 };
+  var NOUN_POS = ["masc", "fem", "nt"];
+  var GKEY = { masc: "m", fem: "f", nt: "n" };
+
+  function endsWith(s, suf) { return s.length >= suf.length && s.slice(s.length - suf.length) === suf; }
+
+  function looksNegative(meaning) {
+    if (!meaning) return false;
+    var m = meaning.toLowerCase();
+    return m.indexOf("does not") !== -1 || m.indexOf("did not") !== -1 ||
+      m.indexOf("is not") !== -1 || m.indexOf("no longer") !== -1;
+  }
+
+  // 辞典 (JP_ENTRIES / DPD_ENTRIES) から、品詞に合う最良の候補を1つ選ぶ
+  function dictBest(word, posList) {
+    if (root.CoreVocab) {
+      var core = root.CoreVocab.find(word, posList);
+      if (core) return core;
+    }
+    var idxs = DU.lookupExact(word);
+    var best = null, bestScore = -Infinity;
+    idxs.forEach(function (idx) {
+      var entry = JP_ENTRIES[idx];
+      (entry.p || []).forEach(function (pid) {
+        var d = DPD_ENTRIES[pid];
+        if (!d || posList.indexOf(d.p) === -1) return;
+        var sc = (CONF[d.k] || 0) - (looksNegative(d.m) ? 10 : 0);
+        if (sc > bestScore) { bestScore = sc; best = d; }
+      });
+    });
+    return best;
+  }
+
+  // ============================================================
+  // 1. 状態を表す形容詞 (確認済みの語形表)
+  // ============================================================
+  // a語幹の形容詞は、語幹から 男性 -o/-ā, 女性 -ā/-ā, 中性 -aṃ/-āni を作る
+  function aStem(stem, gloss) {
+    return {
+      lemma: stem + "a", gloss: gloss, note: "",
+      m: { sg: stem + "o", pl: stem + "ā" },
+      f: { sg: stem + "ā", pl: stem + "ā" },
+      n: { sg: stem + "aṃ", pl: stem + "āni" }
+    };
+  }
+
+  var ADJ = {
+    sukhi: {
+      lemma: "sukhī", gloss: "幸せな・楽な",
+      note: "sukhito（男性）・sukhitā（女性／複数）という形もよく使われ、同じ意味です。",
+      m: { sg: "sukhī", pl: "sukhī" },
+      f: { sg: "sukhinī", pl: "sukhiniyo" },
+      n: { sg: "sukhi", pl: "sukhīni" }
+    },
+    avera: aStem("aver", "怨み（敵意）のない"),
+    abyapajjha: aStem("abyāpajjh", "害意（怒り）のない"),
+    anigha: aStem("anīgh", "悩み（災い）のない"),
+    aroga: aStem("arog", "病のない・健康な"),
+    dighayuka: aStem("dīghāyuk", "長寿の"),
+    abhaya: aStem("abhay", "恐れのない"),
+    santa: aStem("sant", "安らかな・穏やかな"),
+    mutta: aStem("mutt", "解き放たれた・自由な"),
+    tuttha: aStem("tuṭṭh", "満ち足りた"),
+    pannavant: {
+      lemma: "paññavant", gloss: "智慧のある", note: "",
+      m: { sg: "paññavā", pl: "paññavanto" },
+      f: { sg: "paññavatī", pl: "paññavatiyo" },
+      n: { sg: "paññavaṃ", pl: "paññavantāni" }
+    }
+  };
+
+  var STATE_JP = {};
+  function regState(keys, adjKey) {
+    keys.forEach(function (k) { STATE_JP[k] = adjKey; });
+  }
+  regState(["幸せ", "しあわせ", "幸福", "幸い", "安楽", "楽", "幸", "楽しく"], "sukhi");
+  regState(["怨みなく", "恨みなく", "怨みのなく", "恨みのなく", "敵意なく", "憎しみなく", "争いなく",
+    "怨みがなく", "恨みがなく", "敵意がなく"], "avera");
+  regState(["害意なく", "悪意なく", "怒りなく", "憎悪なく", "害意がなく", "悪意がなく"], "abyapajjha");
+  regState(["悩みなく", "煩いなく", "災いなく", "憂いなく", "苦悩なく", "悩みがなく", "災いがなく", "煩わしさなく"], "anigha");
+  regState(["健康", "健やか", "元気", "無病", "病なく", "病気なく", "病気がなく", "病がなく"], "aroga");
+  regState(["長寿", "長生き", "長命"], "dighayuka");
+  regState(["恐れなく", "恐怖なく", "恐れがなく", "無畏"], "abhaya");
+  regState(["安らか", "穏やか", "静か", "平穏", "平静", "寂静"], "santa");
+  regState(["自由", "解放", "解脱"], "mutta");
+  regState(["満足", "充足"], "tuttha");
+  regState(["賢明", "賢く", "賢い"], "pannavant");
+
+  // ============================================================
+  // 2. 願いの内容になる名詞 (確認済みの語彙)
+  // ============================================================
+  // [日本語(複数), パーリ語の見出し語, 性, 意味, 種類(good=良いもの/bad=避けたいもの)]
+  var NOUN_DEFS = [
+    [["平安", "安らぎ", "やすらぎ", "安寧", "平和", "安穏"], "santi", "fem", "平安・安らぎ", "good"],
+    [["無事", "安全", "安泰", "息災"], "sotthi", "fem", "無事・安泰", "good"],
+    [["幸せ", "しあわせ", "幸福", "幸い", "安楽", "楽", "幸"], "sukha", "nt", "幸せ・安楽", "good"],
+    [["幸運", "吉祥", "繁栄", "福", "福徳"], "maṅgala", "nt", "吉祥・幸運", "good"],
+    [["健康"], "ārogya", "nt", "健康", "good"],
+    [["勝利"], "jaya", "masc", "勝利", "good"],
+    [["喜び", "歓喜"], "pīti", "fem", "喜び", "good"],
+    [["加護", "ご加護", "守り", "お守り", "庇護"], "ārakkhā", "fem", "守り・加護", "good"],
+    [["慈しみ", "慈悲", "慈愛"], "mettā", "fem", "慈しみ", "good"],
+    [["智慧", "知恵"], "paññā", "fem", "智慧", "good"],
+    [["悟り", "覚り", "菩提"], "bodhi", "fem", "悟り（菩提）", "good"],
+    [["光", "光明"], "āloka", "masc", "光", "good"],
+    [["世界", "この世", "世の中"], "loka", "masc", "世界", "place"],
+    [["苦しみ", "苦", "苦悩", "苦痛", "苦しさ"], "dukkha", "nt", "苦しみ", "bad"],
+    [["災い", "災難", "障り", "障害", "災厄", "危難", "禍"], "antarāya", "masc", "災い・障り", "bad"],
+    [["病気", "病", "病い", "疾患"], "roga", "masc", "病", "bad"],
+    [["恐れ", "恐怖", "畏れ"], "bhaya", "nt", "恐れ", "bad"],
+    [["怨み", "恨み", "敵意", "憎しみ", "憎悪"], "vera", "nt", "怨み・敵意", "bad"],
+    [["悲しみ", "憂い", "愁い", "哀しみ"], "soka", "masc", "悲しみ", "bad"],
+    [["嘆き"], "parideva", "masc", "嘆き", "bad"],
+    [["怒り"], "kodha", "masc", "怒り", "bad"],
+    [["煩悩"], "kilesa", "masc", "煩悩", "bad"]
+  ];
+  var NOUNS = {};
+  NOUN_DEFS.forEach(function (row) {
+    row[0].forEach(function (jp) {
+      NOUNS[jp] = { lemma: row[1], gender: row[2], gloss: row[3], kind: row[4], jp: jp };
+    });
+  });
+
+  function findNoun(x) {
+    if (!x) return null;
+    var n = NOUNS[x] || NOUNS[x.replace(/^[ご御お]/, "")];
+    if (n) return n;
+    var d = dictBest(x, NOUN_POS);
+    if (d) return { lemma: d.l, gender: d.p, gloss: d.m, kind: "dict", jp: x, fromDict: true };
+    return null;
+  }
+
+  function declineN(n, grammCase, number, warnings) {
+    var r = G.declineNoun(n.lemma, n.gender, grammCase, number || "sg");
+    if (!r) {
+      warnings.push("「" + G.stripHomonymNumber(n.lemma) + "」の語形変化に対応していないため、辞書形のまま表示しています。");
+      return G.stripHomonymNumber(n.lemma);
+    }
+    return r.form;
+  }
+
+  // ============================================================
+  // 3. 主語・受け手 (代名詞・衆生・人・名詞)
+  // ============================================================
+  var PRON_EXTRA = {
+    "皆さん": { person: "second", number: "pl" },
+    "皆様": { person: "second", number: "pl" },
+    "皆さま": { person: "second", number: "pl" }
+  };
+
+  // 他の語のうしろに付く短縮形 (enclitic): sotthi te hotu 「あなたに安泰あれ」
+  var ENCLITIC = { "first_sg": "me", "first_pl": "no", "second_sg": "te", "second_pl": "vo" };
+
+  // 「すべての」「全ての」「あらゆる」「一切の」を取り除いたあとの形で照合する
+  var QUANT_RE = /^(?:すべての|全ての|あらゆる|一切の)/;
+  var BEINGS_ANY = ["生きとし生けるもの", "生きとし生けるものすべて", "生きとし生けるもの全て", "一切衆生", "衆生", "生類", "有情"];
+  var BEINGS_NEEDQ = ["生き物", "生きもの", "命", "生命", "存在"];
+  var PEOPLE_ANY = ["皆", "みんな", "みな", "世の人々", "世の中の人々"];
+  var PEOPLE_NEEDQ = ["人", "人々"];
+
+  // 子音語幹・不規則で、辞典データからは正しく変化させられない身近な語
+  // 形式: [単数主格, 単数属格, 複数主格, 複数属格, 性]
+  var CURATED = {};
+  function regCur(keys, row) { keys.forEach(function (k) { CURATED[k] = row; }); }
+  regCur(["母", "お母さん", "母親"], ["mātā", "mātu", "mātaro", "mātūnaṃ", "f"]);
+  regCur(["父", "お父さん", "父親"], ["pitā", "pitu", "pitaro", "pitūnaṃ", "m"]);
+  regCur(["両親", "父母"], [null, null, "mātāpitaro", "mātāpitūnaṃ", "m"]);
+  regCur(["娘"], ["dhītā", "dhītu", "dhītaro", "dhītūnaṃ", "f"]);
+  regCur(["息子", "子", "子供", "子ども"], ["putto", "puttassa", "puttā", "puttānaṃ", "m"]);
+  regCur(["友", "友達", "友人", "友だち"], ["mitto", "mittassa", "mittā", "mittānaṃ", "m"]);
+  regCur(["親族", "親戚", "親類", "縁者"], ["ñāti", "ñātino", "ñātayo", "ñātīnaṃ", "m"]);
+  regCur(["先生", "師", "師匠"], ["ācariyo", "ācariyassa", "ācariyā", "ācariyānaṃ", "m"]);
+  regCur(["僧", "僧侶", "お坊さん", "比丘"], ["bhikkhu", "bhikkhuno", "bhikkhū", "bhikkhūnaṃ", "m"]);
+
+  var PLACE_WORDS = ["世界", "国", "家", "寺", "お寺", "町", "村", "地球", "社会", "日本", "学校", "職場", "家庭", "街", "部屋", "場"];
+
+  function pronounSubject(P, jp) {
+    var key = P.person;
+    var num = P.number === "pl" ? "pl" : "sg";
+    var nom = G.declinePronoun(key, "nom", num);
+    var gen = G.declinePronoun(key, "gen", num);
+    var pnum = key === "first" ? "1" : (key === "second" ? "2" : "3");
+    var gender = P.gender === "f" || key === "third_f" ? "f" : (key === "third_n" ? "n" : "m");
+    var enc = ENCLITIC[(key === "first" || key === "second") ? key + "_" + num : ""] || null;
+    return {
+      jp: jp, pnum: pnum, number: num, gender: gender, isPronoun: true, genderKnown: (P.gender === "f" || key === "third_f" || key === "third_m"),
+      nom: nom.form, gen: gen.form, enc: enc, person: key
+    };
+  }
+
+  function defaultSubject(warnings) {
+    warnings.push("文中に主語が示されていなかったため、「私」を補って訳しています。違う場合は「〜が」をつけて主語を明示してください。");
+    var s = pronounSubject({ person: "first", number: "sg" }, "（私）");
+    return s;
+  }
+
+  // 日本語の主語・受け手 -> 主語オブジェクト (または {err})
+  function resolveSubject(raw, warnings) {
+    var jp = raw.replace(/^(?:今は亡き|亡くなった|亡き)/, function () {
+      warnings.push("「亡き」は訳に反映していません。");
+      return "";
+    });
+    if (!jp) return { err: "主語・受け手が読み取れませんでした。" };
+
+    var P = PP.PRONOUN_WORDS[jp] || PRON_EXTRA[jp];
+    if (P) return pronounSubject(P, jp);
+
+    var hasQ = QUANT_RE.test(jp);
+    var qcore = jp.replace(QUANT_RE, "");
+    if (BEINGS_ANY.indexOf(qcore) !== -1 || (hasQ && BEINGS_NEEDQ.indexOf(qcore) !== -1)) {
+      return { jp: jp, pnum: "3", number: "pl", gender: "m", nom: "sabbe sattā", gen: "sabbesaṃ sattānaṃ", enc: null, isBeings: true };
+    }
+    if (PEOPLE_ANY.indexOf(qcore) !== -1 || (hasQ && PEOPLE_NEEDQ.indexOf(qcore) !== -1)) {
+      return { jp: jp, pnum: "3", number: "pl", gender: "m", nom: "sabbe manussā", gen: "sabbesaṃ manussānaṃ", enc: null, isBeings: true };
+    }
+
+    // 〜たち / 〜達 (複数)
+    var pl = false;
+    var base = jp;
+    var pm = jp.match(/^(.+?)(たち|達|がた|方々)$/);
+    if (pm && !CURATED[jp]) {
+      var asPron = PP.PRONOUN_WORDS[pm[1] + "たち"];
+      if (asPron) return pronounSubject(asPron, jp);
+      base = pm[1];
+      pl = true;
+    }
+
+    if (CURATED[base]) {
+      var c = CURATED[base];
+      var plural = pl || c[0] === null;
+      var nomC = plural ? c[2] : c[0];
+      var genC = plural ? c[3] : c[1];
+      return { jp: jp, pnum: "3", number: plural ? "pl" : "sg", gender: c[4], nom: nomC, gen: genC, enc: null };
+    }
+
+    // 〜の〜 (所有): 「私の母」「友人の苦しみ」
+    var om = base.match(/^(.+?)の(.+)$/);
+    if (om) {
+      var owner = resolveSubject(om[1], warnings);
+      var head = resolveSubject(om[2], warnings);
+      if (owner.err) return owner;
+      if (head.err) return head;
+      return {
+        jp: jp, pnum: "3", number: pl ? "pl" : head.number, gender: head.gender,
+        nom: owner.gen + " " + head.nom, gen: owner.gen + " " + head.gen, enc: null
+      };
+    }
+
+    var d = dictBest(base, NOUN_POS);
+    if (!d) return { err: "「" + jp + "」に対応するパーリ語の名詞が辞典に見つかりませんでした。" };
+    var num = pl ? "pl" : "sg";
+    var nomR = G.declineNoun(d.l, d.p, "nom", num);
+    var genR = G.declineNoun(d.l, d.p, "gen", num);
+    if (!nomR || !genR) warnings.push("「" + G.stripHomonymNumber(d.l) + "」の語形変化に対応していないため、辞書形のまま表示しています。");
+    return {
+      jp: jp, pnum: "3", number: num, gender: GKEY[d.p] || "m",
+      nom: nomR ? nomR.form : G.stripHomonymNumber(d.l),
+      gen: genR ? genR.form : G.stripHomonymNumber(d.l),
+      enc: null, lemma: d.l, gloss: d.m
+    };
+  }
+
+  // ============================================================
+  // 4. 動詞・形容詞の語形
+  // ============================================================
+  function impForm(lemma, pnum, number, warnings) {
+    var r = G.imperativeVerb(lemma, pnum, number);
+    if (!r) {
+      warnings.push("動詞「" + lemma + "」の命令形を作れなかったため、辞書形のまま表示しています。");
+      return lemma;
+    }
+    return r.form;
+  }
+
+  function adjForm(A, gender, number) {
+    var g = gender === "f" ? "f" : (gender === "n" ? "n" : "m");
+    return A[g][number === "pl" ? "pl" : "sg"];
+  }
+
+  // 状態を表す語 (日本語) -> {A} または {d} (辞典の形容詞) または null
+  function findState(item) {
+    var cands = [item, item.replace(/(で|に)$/, "")];
+    for (var i = 0; i < cands.length; i++) {
+      if (STATE_JP[cands[i]]) return { A: ADJ[STATE_JP[cands[i]]], jp: cands[i] };
+    }
+    var base = /く$/.test(item) ? item.slice(0, -1) + "い" : cands[1];
+    var d = dictBest(base, ["adj"]);
+    if (d) return { d: d, jp: base };
+    return null;
+  }
+
+  // 「怨みなく、害意なく、幸せ」「健康で長生き」のような並びを1語ずつに分ける
+  function splitStates(X) {
+    return X.split(/[、，,]|で(?=.)|と(?=.)/).filter(Boolean);
+  }
+
+  var PRAYER_NOTE = "パーリ語では、人の幸せなどを願う言葉は、動詞の命令法（hotu「〜でありますように」など）で表すのがふつうです。";
+
+  function subjRow(subj, role) {
+    return {
+      role: role, jp: subj.jp, pali: subj.nom,
+      note: "主格・" + SA.personNumberJa({ person: subj.pnum, number: subj.number })
+    };
+  }
+
+  // ============================================================
+  // 5. 型ごとの組み立て
+  // ============================================================
+
+  // ① 状態: 〜が○○でありますように
+  function buildState(sText, X, neg, warnings) {
+    var subj = sText ? resolveSubject(sText, warnings) : defaultSubject(warnings);
+    if (subj.err) return { error: subj.err, warnings: warnings };
+
+    var parts = splitStates(X);
+    var words = [];
+    var breakdown = [];
+    if (neg) words.push("mā");
+    words.push(subj.nom);
+    breakdown.push(subjRow(subj, "願いを受ける人（〜が）"));
+
+    var firstAdjFem = null;
+    for (var i = 0; i < parts.length; i++) {
+      var st = findState(parts[i]);
+      if (!st) {
+        return { error: "「" + parts[i] + "」に対応する、状態を表すパーリ語が見つかりませんでした。「幸せ」「健康」「安らか」「長生き」など、別の言い方もお試しください。", warnings: warnings };
+      }
+      var form, gloss;
+      if (st.A) {
+        form = adjForm(st.A, subj.gender, subj.number);
+        gloss = st.A.gloss;
+        if (st.A.note && warnings.indexOf(st.A.note) === -1) warnings.push(st.A.note);
+        if (firstAdjFem === null && subj.pnum !== "3" && !subj.genderKnown) firstAdjFem = adjForm(st.A, "f", subj.number);
+      } else {
+        var r = G.declineAdjective(st.d.l, subj.gender, "nom", subj.number);
+        form = r ? r.form : G.stripHomonymNumber(st.d.l);
+        gloss = st.d.m;
+        warnings.push("「" + parts[i] + "」は確認済みの語彙表になく、辞典の形容詞「" + G.stripHomonymNumber(st.d.l) + "」から機械的に作りました。意味をご確認ください。");
+      }
+      words.push(form);
+      breakdown.push({ role: "状態（〜な）", jp: parts[i], pali: form, note: gloss + "・主語に性・数を一致" });
+    }
+
+    var verb = impForm("hoti", subj.pnum, subj.number, warnings);
+    words.push(verb);
+    breakdown.push({
+      role: "動詞（〜でありますように）", jp: "（hoti）", pali: verb,
+      note: "命令法（願い）・" + SA.personNumberJa({ person: subj.pnum, number: subj.number }) + (neg ? "・否定（mā）" : "")
+    });
+
+    if (firstAdjFem) {
+      warnings.push("相手（または自分）が女性の場合は、" + subj.nom + " " + firstAdjFem + " " + verb + " のように、形容詞を女性形にしてください。");
+    }
+    return { words: words, breakdown: breakdown, warnings: warnings };
+  }
+
+  // ② 解放: 〜が○○から解放されますように
+  function buildRelease(sText, nText, neg, warnings) {
+    var subj = sText ? resolveSubject(sText, warnings) : defaultSubject(warnings);
+    if (subj.err) return { error: subj.err, warnings: warnings };
+
+    var q = nText.match(/^(?:すべての|全ての|あらゆる|一切の)(.+)$/);
+    var core = q ? q[1] : nText;
+    var n = findNoun(core);
+    if (!n) return { error: "「" + core + "」に対応するパーリ語の名詞が辞典に見つかりませんでした。", warnings: warnings };
+    var abl = declineN(n, "abl", "sg", warnings);
+    var form = (q ? "sabba" : "") + abl;
+
+    var verb = impForm("pamuccati", subj.pnum, subj.number, warnings);
+    var words = [];
+    if (neg) { warnings.push("「解放されませんように」の否定は、mā を付けて表しました。"); words.push("mā"); }
+    words.push(subj.nom, form, verb);
+    var breakdown = [
+      subjRow(subj, "願いを受ける人（〜が）"),
+      { role: "解放されるもと（〜から）", jp: nText, pali: form, note: "奪格（〜から）" + (q ? "・sabba（すべての）と複合" : "") },
+      {
+        role: "動詞（解放されますように）", jp: "pamuccati", pali: verb,
+        note: "命令法（願い）・" + SA.personNumberJa({ person: subj.pnum, number: subj.number })
+      }
+    ];
+    return { words: words, breakdown: breakdown, warnings: warnings };
+  }
+
+  // 受け手 (属格/短縮形) + 名詞 の語順を作る
+  function ownerSequence(owner, nounWord, neg) {
+    var seq = [];
+    if (neg) seq.push("mā");
+    if (!owner) { seq.push(nounWord); return seq; }
+    if (owner.enc) {
+      if (neg) seq.push(owner.enc, nounWord);
+      else seq.push(nounWord, owner.enc);
+    } else {
+      seq.push(owner.gen, nounWord);
+    }
+    return seq;
+  }
+
+  // ③ 消滅: 〜の○○がなくなりますように
+  function ceaseVerbFor(vText, n) {
+    if (/^(?:癒え|癒され|治り|治れ|なおり)$/.test(vText)) {
+      return n.lemma === "roga" ? "vinassati" : "vūpasamati";
+    }
+    if (/^(?:鎮まり|静まり|和らぎ|おさまり|収まり)$/.test(vText)) return "vūpasamati";
+    if (/^(?:取り除かれ|除かれ|去り|遠ざかり|遠ざかれ)$/.test(vText)) return "apagacchati";
+    // なくなる・消える・滅する
+    if (n.lemma === "roga" || n.lemma === "antarāya") return "vinassati";
+    return "nirujjhati";
+  }
+
+  function buildCease(ownerText, nText, vText, neg, warnings) {
+    var n = findNoun(nText);
+    if (!n) return { error: "「" + nText + "」に対応するパーリ語の名詞が辞典に見つかりませんでした。", warnings: warnings };
+    var owner = null;
+    if (ownerText) {
+      owner = resolveSubject(ownerText, warnings);
+      if (owner.err) return { error: owner.err, warnings: warnings };
+    }
+    var nom = declineN(n, "nom", "sg", warnings);
+    var vlemma = ceaseVerbFor(vText, n);
+    var verb = impForm(vlemma, "3", "sg", warnings);
+    var words = ownerSequence(owner, nom, neg).concat([verb]);
+    var breakdown = [];
+    if (owner) breakdown.push({ role: "持ち主（〜の）", jp: owner.jp, pali: owner.enc || owner.gen, note: owner.enc ? "属格の短縮形（enclitic）" : "属格" });
+    breakdown.push({ role: "なくなるもの（〜が）", jp: nText, pali: nom, note: "主格・" + n.gloss });
+    breakdown.push({ role: "動詞（" + vText + "ますように）", jp: vlemma, pali: verb, note: "命令法（願い）・3人称・単数" + (neg ? "・否定（mā）" : "") });
+    return { words: words, breakdown: breakdown, warnings: warnings };
+  }
+
+  // ④ 存在: 〜に○○がありますように
+  function buildExist(recipText, nText, neg, warnings) {
+    var n = findNoun(nText);
+    if (!n) return { error: "「" + nText + "」に対応するパーリ語の名詞が辞典に見つかりませんでした。「平安」「無事」「幸せ」「健康」などもお試しください。", warnings: warnings };
+    var nom = declineN(n, "nom", "sg", warnings);
+    var verb = impForm("hoti", "3", "sg", warnings);
+
+    var words, breakdown = [];
+    if (recipText && PLACE_WORDS.indexOf(recipText) !== -1) {
+      // 場所 (世界に平和が…): 位格
+      var pn = findNoun(recipText);
+      if (!pn) return { error: "「" + recipText + "」に対応するパーリ語の名詞が見つかりませんでした。", warnings: warnings };
+      var loc = declineN(pn, "loc", "sg", warnings);
+      words = (neg ? ["mā"] : []).concat([loc, nom, verb]);
+      breakdown.push({ role: "場所（〜に）", jp: recipText, pali: loc, note: "位格" });
+    } else {
+      var owner = null;
+      if (recipText) {
+        owner = resolveSubject(recipText, warnings);
+        if (owner.err) return { error: owner.err, warnings: warnings };
+      }
+      words = ownerSequence(owner, nom, neg).concat([verb]);
+      if (owner) breakdown.push({ role: "受け手（〜に）", jp: owner.jp, pali: owner.enc || owner.gen, note: owner.enc ? "属格の短縮形（enclitic）" : "属格（〜のもとに）" });
+    }
+    breakdown.push({ role: "ありますように（〜が）", jp: nText, pali: nom, note: "主格・" + n.gloss });
+    breakdown.push({ role: "動詞（ある・なる）", jp: "（hoti）", pali: verb, note: "命令法（願い）・3人称・単数" + (neg ? "・否定（mā）" : "") });
+    return { words: words, breakdown: breakdown, warnings: warnings };
+  }
+
+  // ============================================================
+  // 6. 日本語の読み取り
+  // ============================================================
+  var PRAYER_RE = /(ことを|を|と)?(?:心から|いつも|毎日|ずっと|日々)?(?:お|ご)?(?:祈り|願い|念じ)(?:いたし|申し上げ|致し|し)?(?:ています|ております|ました|ます|ましょう|たいです|たい|る)$/;
+  var OPT_RE = /(ませんように|ませんよう|ないように|ないよう|ますように|ますよう|ように|よう|あれ)$/;
+
+  // 終わりの形を「あり／なり／され」などの語幹に揃える
+  var PLAIN_TO_STEM = [
+    ["でいられる", "でいられ"], ["であります", "であり"], ["でいます", "でいられ"], ["である", "であり"],
+    ["になれる", "になれ"], ["になります", "になり"], ["になる", "になり"],
+    ["くなる", "くなり"], ["くある", "くあり"],
+    ["解放される", "解放され"], ["解き放たれる", "解き放たれ"], ["自由になる", "自由になり"],
+    ["離れる", "離れ"], ["逃れる", "逃れ"], ["免れる", "免れ"], ["救われる", "救われ"],
+    ["なくなる", "なくなり"], ["消える", "消え"], ["消滅する", "消滅し"], ["滅する", "滅し"], ["滅びる", "滅び"],
+    ["取り除かれる", "取り除かれ"], ["除かれる", "除かれ"], ["去る", "去り"], ["遠ざかる", "遠ざかり"],
+    ["鎮まる", "鎮まり"], ["静まる", "静まり"], ["和らぐ", "和らぎ"], ["おさまる", "おさまり"], ["収まる", "収まり"],
+    ["癒える", "癒え"], ["癒される", "癒され"], ["治る", "治り"], ["なおる", "なおり"],
+    ["起こる", "起こり"], ["起きる", "起き"], ["生じる", "生じ"], ["降りかかる", "降りかかり"], ["訪れる", "訪れ"], ["恵まれる", "恵まれ"], ["授かる", "授かり"], ["届く", "届き"], ["宿る", "宿り"], ["満ちる", "満ち"],
+    ["ある", "あり"]
+  ];
+
+  function normalizeTail(body) {
+    var b = body.replace(/ます$/, "");
+    for (var i = 0; i < PLAIN_TO_STEM.length; i++) {
+      var k = PLAIN_TO_STEM[i][0];
+      if (endsWith(b, k) && b.length > k.length) return b.slice(0, b.length - k.length) + PLAIN_TO_STEM[i][1];
+    }
+    return b;
+  }
+
+  var REL_RE = /^(?:(.+?)(?:が|は))?(.+?)(?:から|より)(?:完全に|すっかり|永遠に)?(解放され|解き放たれ|自由になり|自由になれ|離れ|逃れ|免れ|救われ|解脱し|解脱でき)$/;
+  var CEASE_RE = /^(?:(.+?)(?:の|に))?(.+?)(?:が|は)(なくなり|なくなれ|消え|消滅し|消えうせ|滅し|滅び|止み|やみ|取り除かれ|除かれ|去り|遠ざかり|遠ざかれ|鎮まり|静まり|和らぎ|おさまり|収まり|癒え|癒され|治り|治れ|なおり)$/;
+  var STATE_RE = /^(?:(.+?)(?:が|は))?(.+?)(で(?:あり|あれ|ある|いられ|いる|い)|で|に(?:なり|なれ|なる)|く(?:あり|ある|なり|なれ|なる)|し)$/;
+  var EXIST_RE = /^(?:(.+?)(?:には|にも|に|へ))?(.+?)(?:が|は|も)?(あり|あれ|ある|起こり|起き|生じ|降りかかり|訪れ|宿り|満ち|満たされ|恵まれ|授かり|授かれ|届き)$/;
+
+  function allStates(X, tail) {
+    var parts = splitStates(X);
+    if (!parts.length) return false;
+    for (var i = 0; i < parts.length; i++) {
+      if (tail === "し" && !STATE_JP[parts[i]]) return false;
+      if (!findState(parts[i])) return false;
+    }
+    return true;
+  }
+
+  // 「いつも」「ずっと」「毎日」 -> パーリ語の副詞 (不変化詞)
+  var ADVERBS = [
+    [/いつまでも|いつでも|いつも|ずっと|永遠に|常に/, "sabbadā", "いつも・常に"],
+    [/毎日/, "divase divase", "毎日（日々）"]
+  ];
+
+  function buildFromBody(body, neg, isAre, warnings) {
+    var adv = null;
+    var b0 = body;
+    for (var ai = 0; ai < ADVERBS.length; ai++) {
+      var am = b0.match(ADVERBS[ai][0]);
+      if (am) {
+        adv = { jp: am[0], pali: ADVERBS[ai][1], gloss: ADVERBS[ai][2] };
+        b0 = b0.replace(am[0], "");
+        break;
+      }
+    }
+    var res = buildFromBodyCore(b0, neg, isAre, warnings);
+    if (res && !res.error && adv) {
+      res.words = [adv.pali].concat(res.words);
+      res.breakdown = [{ role: "時（いつ）", jp: adv.jp, pali: adv.pali, note: "副詞（不変化詞）・" + adv.gloss }].concat(res.breakdown);
+    }
+    return res;
+  }
+
+  function buildFromBodyCore(body, neg, isAre, warnings) {
+    var b = normalizeTail(body);
+    var m;
+
+    if ((m = b.match(REL_RE))) return buildRelease(m[1], m[2], neg, warnings);
+    if ((m = b.match(CEASE_RE))) {
+      if (findNoun(m[2])) return buildCease(m[1], m[2], m[3], neg, warnings);
+    }
+    if ((m = b.match(STATE_RE))) {
+      var X = m[2] + (m[3].charAt(0) === "く" ? "く" : "");
+      if (allStates(X, m[3])) return buildState(m[1], X, neg, warnings);
+      if (m[3] !== "し" && NOUNS[m[2]]) return buildExist(m[1], m[2], neg, warnings);
+    }
+    if ((m = b.match(EXIST_RE))) {
+      if (findNoun(m[2])) return buildExist(m[1], m[2], neg, warnings);
+    }
+    if (isAre) {
+      m = b.match(/^(?:(.+?)に)?(.+)$/);
+      if (m && NOUNS[m[2]]) return buildExist(m[1], m[2], neg, warnings);
+    }
+    return null;
+  }
+
+  // 1文 -> 結果 / 祈願文でなければ null
+  function translateOne(seg, fb) {
+    var warnings = [];
+    var t = seg.replace(/[\s　「」『』]/g, "");
+    if (!t) return null;
+    t = t.replace(/^(?:どうか|どうぞ|願わくは|願わくば|せめて|心から)+/, "");
+
+    var prayer = null;
+    var pm = t.match(PRAYER_RE);
+    if (pm) {
+      prayer = pm[1] || "";
+      t = t.slice(0, pm.index) + (prayer === "を" ? "を" : "");
+    }
+
+    var neg = false, isAre = false, body = null, fbSuffix = "";
+    var om = t.match(OPT_RE);
+    if (om) {
+      var mk = om[1];
+      // 既存の文章変換に渡すときの文末: 〜ますように → 〜ます / 〜ないように → 〜ない / 〜ように → 辞書形のまま
+      fbSuffix = /^ませ?ん?/.test(mk) ? "ます" : (/^ない/.test(mk) ? "ない" : "");
+      neg = /^(?:ません|ない)/.test(mk);
+      isAre = mk === "あれ";
+      body = t.slice(0, t.length - mk.length);
+      if (!body) return null;
+      if (isAre && !(endsWith(body, "で") || NOUNS[body.replace(/^.*に/, "")])) return null;
+    } else if (prayer === "ことを") {
+      body = t;
+    } else if (prayer === "を") {
+      // 「あなたの幸せを祈ります」 -> 「あなたに幸せがありますように」
+      var nm = t.slice(0, -1).match(/^(?:(.+?)の)?(.+)$/);
+      if (!nm || !NOUNS[nm[2]] || NOUNS[nm[2]].kind !== "good") return null;
+      body = (nm[1] ? nm[1] + "に" : "") + nm[2] + "があり";
+    } else {
+      return null;
+    }
+
+    var result = buildFromBody(body, neg, isAre, warnings);
+
+    if (!result) {
+      // 上記の型に当てはまらない動詞の願いは、既存の文章変換に命令法で渡す
+      var core = body + fbSuffix;
+      var r = fb ? fb(core, { negative: neg }) : null;
+      if (!r || r.error) {
+        return {
+          error: "祈りの文として読み取れませんでした。「〜が幸せでありますように」「〜が苦しみから解放されますように」" +
+            "「〜に平安がありますように」「〜の病気がなくなりますように」などの形でお試しください。" +
+            (r && r.error ? "（" + r.error + "）" : ""),
+          warnings: (r && r.warnings) || warnings
+        };
+      }
+      r.warnings = (r.warnings || []).concat(["この願いは型に当てはまらなかったため、辞典から動詞を選び、命令法で表しました。意味が合っているかご確認ください。"]);
+      result = r;
+    }
+
+    result.warnings = (result.warnings || []).concat([PRAYER_NOTE]);
+    result.jp = seg;
+    return result;
+  }
+
+  // 入力全体 -> 結果 / 祈願文でなければ null
+  function translate(raw, fb) {
+    var text = (raw || "").trim();
+    if (!text) return null;
+    var segs = text.split(/[。．\n]+|、そして|、また/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!segs.length) return null;
+
+    var outs = segs.map(function (s) { return translateOne(s, fb); });
+    if (outs[0] === null) return null;
+
+    var items = outs.map(function (r, i) {
+      return r === null
+        ? { error: "「" + segs[i] + "」は祈り・願いの文として読み取れませんでした。", jp: segs[i] }
+        : r;
+    });
+    if (items.length === 1) return items[0];
+    return { multi: items };
+  }
+
+  var PaliWish = { translate: translate, translateOne: translateOne };
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = PaliWish;
+  } else {
+    root.PaliWish = PaliWish;
+  }
+})(typeof window !== "undefined" ? window : global);
+
+</script>
+<script>
 /* auto-translate.js
  * ------------------------------------------------------------
  * 日本語の文章をそのまま入力して、部品を1つずつ指定しなくても
@@ -2884,9 +3628,18 @@ const JP_INDEX = {"ＣＤプレーヤー":[0],"ＣＤプレイヤー":[0],"シ�
   // ============================================================
   // メイン: 日本語の文章 -> { words, breakdown, warnings } | { error }
   // ============================================================
-  function translateSentence(rawText) {
+  function translateSentence(rawText, wishOpts) {
     var text = (rawText || "").trim();
     if (!text) return { error: "日本語の文章を入力してください。" };
+
+    // 祈り・願いの文 (〜ますように) は、専用の処理 (wish.js) を先に試す。
+    // wishOpts があるときは、その処理から再び呼ばれた場合なので二重に試さない。
+    if (!wishOpts && root.PaliWish) {
+      var wishResult = root.PaliWish.translate(text, function (body, opts) {
+        return translateSentence(body, opts);
+      });
+      if (wishResult) return wishResult;
+    }
 
     // 文末の句読点を除く (複数文には対応せず、最初の一文のみ扱う)
     var firstSentence = text.split(/[。．.!！?？\n]/)[0].trim();
@@ -2900,6 +3653,12 @@ const JP_INDEX = {"ＣＤプレーヤー":[0],"ＣＤプレイヤー":[0],"シ�
     var warnings = [];
     var pred = PP.analyzePredicate(tk.predicateRaw);
     if (pred.note) warnings.push(pred.note);
+    // 祈願文 (動詞の願い) は、命令法で表す。「〜しませんように」は mā + 命令法。
+    if (wishOpts && pred.kind === "verb") {
+      pred.mood = "imperative";
+      pred.tense = "imp";
+      if (wishOpts.negative) pred.polarity = "neg";
+    }
 
     // 助詞が一切見つからず、かつ文の先頭からいきなり述語として
     // 扱われた場合 (副詞などの読み飛ばしも一切なかった場合) のみ、
@@ -2960,7 +3719,7 @@ const JP_INDEX = {"ＣＤプレーヤー":[0],"ＣＤプレイヤー":[0],"シ�
 
     var subjVal = chunkToValue(subjChunk, NOUN_POS);
     if (!subjVal) {
-      if (pred.kind === "verb" && pred.mood === "imperative") {
+      if (pred.kind === "verb" && pred.mood === "imperative" && !wishOpts) {
         // 依頼・命令文では「あなたは」が省略されるのが普通なので、
         // 明示された主語がなければ2人称単数を補う。
         subjVal = { kind: "pronoun", person: "second", number: "sg", label: "（あなた）" };
@@ -3087,12 +3846,41 @@ const JP_INDEX = {"ＣＤプレーヤー":[0],"ＣＤプレイヤー":[0],"シ�
       }
       return;
     }
+    if (outcome.multi) {
+      // 祈りの文を複数入力したとき: 1文ずつ結果を並べる
+      var mbox = document.getElementById(resultBoxId);
+      mbox.hidden = false;
+      RR.clearEl(mbox);
+      outcome.multi.forEach(function (item, i) {
+        var sub = document.createElement("div");
+        sub.id = resultBoxId + "-m" + i;
+        sub.className = "result-sub";
+        mbox.appendChild(sub);
+        if (item.error) RR.showError(sub.id, item.error);
+        else RR.renderResult(sub.id, item.words, item.breakdown, item.warnings);
+        if (item.jp) {
+          var src = document.createElement("p");
+          src.className = "result-source";
+          src.textContent = "「" + item.jp + "」";
+          sub.insertBefore(src, sub.firstChild);
+        }
+      });
+      return;
+    }
     if (outcome.isWordLookup) {
       RR.renderWordLookup(resultBoxId, outcome.query, outcome.groups);
       return;
     }
     RR.renderResult(resultBoxId, outcome.words, outcome.breakdown, outcome.warnings);
   }
+
+  // 「祈り・願いの例」のボタン: 押すと入力欄に入れて、すぐ変換する
+  document.querySelectorAll("[data-wish]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      textarea.value = btn.getAttribute("data-wish");
+      run();
+    });
+  });
 
   button.addEventListener("click", run);
   textarea.addEventListener("keydown", function (e) {
